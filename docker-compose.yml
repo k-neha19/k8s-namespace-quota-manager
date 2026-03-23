@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: quota-manager-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: quota-manager-root-pass
+      MYSQL_DATABASE: quota_manager
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  quota-manager:
+    build: .
+    container_name: quota-manager
+    restart: unless-stopped
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: quota_manager
+      DB_USERNAME: root
+      DB_PASSWORD: quota-manager-root-pass
+      # Optional: set KUBECONFIG (path inside the container) if you want to load kubeconfig from file.
+      # Otherwise the app will fall back to in-cluster/default Kubernetes config.
+      KUBECONFIG: ""
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:
+

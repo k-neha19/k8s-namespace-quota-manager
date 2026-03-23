@@ -1,0 +1,31 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: quota-manager-clusterrole
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["resourcequotas"]
+    verbs: ["get", "list", "watch", "create", "update", "patch"]
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: quota-manager-sa
+  namespace: quota-manager
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: quota-manager-clusterrolebinding
+subjects:
+  - kind: ServiceAccount
+    name: quota-manager-sa
+    namespace: quota-manager
+roleRef:
+  kind: ClusterRole
+  name: quota-manager-clusterrole
+  apiGroup: rbac.authorization.k8s.io
+

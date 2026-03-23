@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quota Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div>
+          <h1 class="topbar__title">Quota Manager</h1>
+          <p class="topbar__subtitle">Create/update Kubernetes ResourceQuota per namespace</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2 class="card__title">Set ResourceQuota</h2>
+
+        <form id="quotaForm" class="form">
+          <div class="form__grid">
+            <label class="field">
+              <span class="field__label">Namespace</span>
+              <input
+                id="namespace"
+                name="namespace"
+                type="text"
+                placeholder="e.g. dev"
+                required
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">CPU Request Limit</span>
+              <input
+                id="cpuLimit"
+                name="cpuLimit"
+                type="text"
+                placeholder="e.g. 4"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Memory Request Limit</span>
+              <input
+                id="memoryLimit"
+                name="memoryLimit"
+                type="text"
+                placeholder="e.g. 8Gi"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">Pod Limit</span>
+              <input
+                id="podLimit"
+                name="podLimit"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="e.g. 10"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="form__actions">
+            <button type="submit" class="btn btn--primary">Apply Quota</button>
+            <button type="button" id="refreshBtn" class="btn btn--ghost">Refresh Usage</button>
+          </div>
+        </form>
+
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card" id="resultCard" hidden>
+        <h2 class="card__title">Quota Details</h2>
+
+        <div class="kv">
+          <div class="kv__row">
+            <div class="kv__key">Namespace</div>
+            <div class="kv__value" id="rNamespace"></div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">CPU Limit</div>
+            <div class="kv__value" id="rCpuLimit"></div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Memory Limit</div>
+            <div class="kv__value" id="rMemoryLimit"></div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Pods Allowed</div>
+            <div class="kv__value" id="rPodsAllowed"></div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Pods Running</div>
+            <div class="kv__value" id="rPodsRunning"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+

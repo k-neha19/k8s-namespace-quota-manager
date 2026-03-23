@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: quota-manager-mysql-secret
+  namespace: quota-manager
+type: Opaque
+stringData:
+  MYSQL_ROOT_PASSWORD: quota-manager-root-pass
+  MYSQL_DATABASE: quota_manager
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quota-manager-mysql
+  namespace: quota-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quota-manager-mysql
+  template:
+    metadata:
+      labels:
+        app: quota-manager-mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: quota-manager-mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
+            - name: MYSQL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: quota-manager-mysql-secret
+                  key: MYSQL_DATABASE
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+      volumes:
+        - name: mysql-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  namespace: quota-manager
+spec:
+  selector:
+    app: quota-manager-mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+

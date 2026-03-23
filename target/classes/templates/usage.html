@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Quota Usage</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; max-width: 680px; }
+        h1 { margin-top: 0; }
+        .row { display: flex; gap: 16px; margin: 10px 0; }
+        .label { width: 200px; color: #444; }
+        .value { font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Namespace Quota</h1>
+    <div class="row">
+        <div class="label">Namespace:</div>
+        <div class="value" th:text="${usage.namespace}">dev</div>
+    </div>
+    <div class="row">
+        <div class="label">CPU Limit:</div>
+        <div class="value" th:text="${usage.cpuLimit}">4</div>
+    </div>
+    <div class="row">
+        <div class="label">Memory Limit:</div>
+        <div class="value" th:text="${usage.memoryLimit}">8Gi</div>
+    </div>
+    <div class="row">
+        <div class="label">Pods Allowed:</div>
+        <div class="value" th:text="${usage.podsAllowed}">10</div>
+    </div>
+    <div class="row">
+        <div class="label">Pods Running:</div>
+        <div class="value" th:text="${usage.podsRunning}">3</div>
+    </div>
+</div>
+</body>
+</html>
+

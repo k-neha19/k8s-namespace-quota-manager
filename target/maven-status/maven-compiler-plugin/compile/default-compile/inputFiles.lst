@@ -1,0 +1,17 @@
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\controller\QuotaController.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\controller\UsagePageController.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\dto\QuotaResponse.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\dto\QuotaUpsertRequest.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\dto\UsageResponse.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\entity\ResourceQuotaConfig.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\exception\QuotaAlreadyExistsException.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\exception\QuotaNotFoundException.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\exception\RestExceptionHandler.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\k8s\KubernetesApiClientConfig.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\k8s\KubernetesClientConfig.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\k8s\KubernetesPodUsageClient.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\k8s\KubernetesQuotaService.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\k8s\KubernetesResourceQuotaApplier.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\QuotaManagerApplication.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\repository\ResourceQuotaConfigRepository.java
+C:\Users\nehak\Desktop\quota-manager\src\main\java\com\example\quotamanager\service\QuotaService.java

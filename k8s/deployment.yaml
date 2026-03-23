@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quota-manager
+  namespace: quota-manager
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quota-manager
+  template:
+    metadata:
+      labels:
+        app: quota-manager
+    spec:
+      serviceAccountName: quota-manager-sa
+      containers:
+        - name: quota-manager
+          image: quota-manager:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_HOST
+              value: mysql
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_NAME
+              value: quota_manager
+            - name: DB_USERNAME
+              value: root
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: quota-manager-mysql-secret
+                  key: MYSQL_ROOT_PASSWORD
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: quota-manager
+  namespace: quota-manager
+spec:
+  selector:
+    app: quota-manager
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: NodePort
+
